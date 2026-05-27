@@ -1,101 +1,236 @@
 const images = [
-    "https://placehold.co/600x300?text=1",
-    "https://placehold.co/600x300?text=2",
-    "https://placehold.co/600x300?text=3",
-    "https://placehold.co/600x300?text=4",
-    "https://placehold.co/600x300?text=5"
+    {
+        id: 1,
+        url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200",
+        title: "Mountain Lake"
+    },
+    {
+        id: 2,
+        url: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200",
+        title: "Forest Road"
+    },
+    {
+        id: 3,
+        url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
+        title: "Beach Sunset"
+    },
+    {
+        id: 4,
+        url: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
+        title: "City Night"
+    },
+    {
+        id: 5,
+        url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200",
+        title: "Green Hills"
+    },
+    {
+        id: 6,
+        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200",
+        title: "Ocean View"
+    },
+    {
+        id: 7,
+        url: "https://images.unsplash.com/photo-1494526585095-c41746248156?w=1200",
+        title: "Coffee Time"
+    },
+    {
+        id: 8,
+        url: "https://images.unsplash.com/photo-1519985176271-adb1088fa94c?w=1200",
+        title: "Travel Road"
+    },
+    {
+        id: 9,
+        url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200",
+        title: "Snow Mountain"
+    }
 ];
 
-let current = 0;
-let autoPlay = null;
+const commands = [
+    "Open Gallery",
+    "Toggle Slideshow",
+    "Close Modal",
+    "Next Image",
+    "Previous Image",
+    "Dark Mode"
+];
 
-const mainImage = document.querySelector("#mainImage");
+const gallery = document.querySelector("#gallery");
 
-function showImage(index){
+const modal = document.querySelector("#imageModal");
+const modalImage = document.querySelector("#modalImage");
+const modalTitle = document.querySelector("#modalTitle");
+const closeModalBtn = document.querySelector("#closeModal");
 
-    current = index;
+const palette = document.querySelector("#commandPalette");
+const commandInput = document.querySelector("#commandInput");
+const commandList = document.querySelector("#commandList");
 
-    if(current < 0){
-        current = images.length - 1;
-    }
+let currentIndex = 0;
+let slideshow = null;
 
-    if(current >= images.length){
-        current = 0;
-    }
+/* RENDER GALLERY */
 
-    mainImage.src = images[current];
+function renderGallery() {
+
+    gallery.innerHTML = "";
+
+    images.forEach((image, index) => {
+
+        const img = document.createElement("img");
+
+        img.src = image.url;
+        img.alt = image.title;
+
+        img.setAttribute("tabindex", "0");
+        img.setAttribute("aria-label", image.title);
+
+        img.addEventListener("click", () => {
+            openModal(index);
+        });
+
+        gallery.appendChild(img);
+    });
 }
 
-document.addEventListener("keydown", function(e){
+/* MODAL */
 
-    // arrows
+function openModal(index){
+
+    currentIndex = index;
+
+    modalImage.src = images[index].url;
+    modalTitle.textContent = images[index].title;
+
+    modal.classList.remove("hidden");
+}
+
+function closeModal(){
+    modal.classList.add("hidden");
+}
+
+closeModalBtn.addEventListener("click", closeModal);
+
+/* NEXT IMAGE */
+
+function nextImage(){
+
+    currentIndex++;
+
+    if(currentIndex >= images.length){
+        currentIndex = 0;
+    }
+
+    openModal(currentIndex);
+}
+
+/* PREV IMAGE */
+
+function prevImage(){
+
+    currentIndex--;
+
+    if(currentIndex < 0){
+        currentIndex = images.length - 1;
+    }
+
+    openModal(currentIndex);
+}
+
+/* SLIDESHOW */
+
+function toggleSlideshow(){
+
+    if(slideshow){
+
+        clearInterval(slideshow);
+        slideshow = null;
+
+    }else{
+
+        slideshow = setInterval(() => {
+            nextImage();
+        }, 2000);
+    }
+}
+
+/* KEYBOARD */
+
+document.addEventListener("keydown", (e) => {
+
+    // CTRL + K
+    if(e.ctrlKey && e.key.toLowerCase() === "k"){
+
+        e.preventDefault();
+
+        palette.classList.remove("hidden");
+        commandInput.focus();
+    }
+
+    // ESC
+    if(e.key === "Escape"){
+
+        closeModal();
+        palette.classList.add("hidden");
+    }
+
+    // RIGHT
     if(e.key === "ArrowRight"){
-        showImage(current + 1);
+        nextImage();
     }
 
+    // LEFT
     if(e.key === "ArrowLeft"){
-        showImage(current - 1);
+        prevImage();
     }
 
-    // number keys
-    if(Number(e.key) >= 1 && Number(e.key) <= images.length){
-
-        showImage(Number(e.key) - 1);
-    }
-
-    // space
+    // SPACE
     if(e.code === "Space"){
 
         e.preventDefault();
 
-        if(autoPlay){
-
-            clearInterval(autoPlay);
-            autoPlay = null;
-        }
-        else{
-
-            autoPlay = setInterval(() => {
-
-                showImage(current + 1);
-
-            }, 1000);
-        }
+        toggleSlideshow();
     }
 
-    // ctrl + k
-    if(e.ctrlKey && e.key === "k"){
+    // 1 -> 9
+    const number = Number(e.key);
 
-        e.preventDefault();
+    if(number >= 1 && number <= 9){
 
-        document.querySelector("#commandPalette")
-        .classList.remove("hidden");
-
-        document.querySelector("#commandInput")
-        .focus();
-    }
-
-    // escape
-    if(e.key === "Escape"){
-
-        document.querySelector("#commandPalette")
-        .classList.add("hidden");
+        openModal(number - 1);
     }
 });
 
-document.querySelector("#commandInput")
-.addEventListener("input", function(){
+/* COMMANDS */
 
-    const keyword = this.value.toLowerCase();
+function renderCommands(keyword = ""){
 
-    document.querySelectorAll("#commandList li")
-    .forEach(li => {
+    commandList.innerHTML = "";
 
-        if(li.textContent.toLowerCase().includes(keyword)){
-            li.style.display = "block";
-        }
-        else{
-            li.style.display = "none";
-        }
+    const filtered = commands.filter(command =>
+        command.toLowerCase().includes(keyword.toLowerCase())
+    );
+
+    filtered.forEach(command => {
+
+        const li = document.createElement("li");
+
+        li.textContent = command;
+
+        li.addEventListener("click", () => {
+            alert("Selected: " + command);
+            palette.classList.add("hidden");
+        });
+
+        commandList.appendChild(li);
     });
+}
+
+commandInput.addEventListener("input", (e) => {
+    renderCommands(e.target.value);
 });
+
+/* INIT */
+
+renderGallery();
+renderCommands();

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Keyboard Shortcuts App</h1>
+
+        <p>
+            ← → : Chuyển ảnh |
+            1-9 : Chọn ảnh |
+            Space : Play/Pause |
+            ESC : Đóng modal |
+            Ctrl + K : Command Palette
+        </p>
+    </header>
+
+    <main>
+
+        <div id="gallery" class="gallery"></div>
+
+    </main>
+
+    <!-- CART -->
+    <div id="commandPalette" class="palette hidden">
+        <div class="palette-box">
+            <input 
+                type="text" 
+                id="commandInput"
+                placeholder="Nhập command..."
+                aria-label="Command Input"
+            >
+
+            <ul id="commandList"></ul>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="imageModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModal">✖</button>
+
+            <img id="modalImage" src="" alt="Preview">
+
+            <h2 id="modalTitle"></h2>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

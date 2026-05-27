@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Register Form</h1>
+
+    <form id="registerForm">
+
+        <input type="text" id="name" placeholder="Họ tên">
+        <small id="nameError"></small>
+
+        <input type="email" id="email" placeholder="Email">
+        <small id="emailError"></small>
+
+        <input type="password" id="password" placeholder="Password">
+
+        <div class="strength">
+            <div id="strengthBar"></div>
+        </div>
+
+        <small id="passwordError"></small>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+        <small id="confirmError"></small>
+
+        <input type="text" id="phone" placeholder="Phone">
+        <small id="phoneError"></small>
+
+        <button type="submit" id="submitBtn" disabled>
+            Register
+        </button>
+
+    </form>
+
+</div>
+
+<div class="modal hidden" id="successModal">
+    <div class="modal-content">
+        <h2>Đăng ký thành công!</h2>
+        <p id="result"></p>
+        <button id="closeModal">Close</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
